@@ -6,7 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>CuadroPádel — Organizador de Torneos</title>
+<title>CuadroPádel — Torneos de pádel por jugar</title>
+<meta name="description" content="Torneos y americanos de pádel por jugar en zona norte: San Miguel, Pilar, Los Polvorines y más, con categoría, inscripción y premios.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <!-- Firebase (opcional, para sincronizar en vivo entre varios organizadores) -->
@@ -782,12 +783,97 @@ tr.zone-repechaje{background:rgba(18,122,148,0.06);}
   .pair-row2 .vs-sep{display:none;}
   .pair-row2 .icon-btn{align-self:flex-end;}
 }
+/* ---------- portada pública ---------- */
+#publicHome{min-height:100vh;}
+.ph-top{position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:12px 20px; background:var(--sidebar-bg); color:var(--sidebar-text); box-shadow:0 2px 12px rgba(0,0,0,.15);}
+.ph-brand{display:flex; align-items:center; gap:10px;}
+.ph-brand .brand-text{color:#fff;} .ph-brand .b-padel{color:var(--accent-bright);}
+.ph-login{background:var(--accent-bright); color:#0B1F17; border:none; font-weight:700; font-size:14px; padding:9px 18px; border-radius:999px; display:inline-flex; align-items:center; gap:7px;}
+.ph-login:hover{filter:brightness(1.07);}
+.ph-hero{background:linear-gradient(160deg,var(--sidebar-bg) 0%, var(--sidebar-bg-2) 100%); color:#fff; padding:34px 20px 54px;}
+.ph-hero-in{max-width:1100px; margin:0 auto;}
+.ph-hero h1{font-family:var(--font-display); font-size:clamp(28px,5vw,44px); margin:0 0 6px; letter-spacing:.3px; line-height:1.05;}
+.ph-hero h1 em{font-style:normal; color:var(--accent-bright);}
+.ph-hero p{margin:0; color:var(--sidebar-text-dim); font-size:14.5px;}
+.ph-main{max-width:1100px; margin:-30px auto 0; padding:0 16px 60px;}
+.ph-filters{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:14px 16px; display:flex; flex-direction:column; gap:10px; margin-bottom:22px;}
+.ph-frow{display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+.ph-flabel{font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.8px; color:var(--text-faint); width:64px; flex-shrink:0;}
+.ph-chip{border:1px solid var(--line-strong); background:var(--panel); color:var(--text-dim); font-size:12.5px; font-weight:600; padding:6px 12px; border-radius:999px;}
+.ph-chip.on{background:var(--text); border-color:var(--text); color:#fff;}
+.ph-chip.g-M.on{background:var(--g-M); border-color:var(--g-M);} .ph-chip.g-F.on{background:var(--g-F); border-color:var(--g-F);} .ph-chip.g-X.on{background:var(--g-X); border-color:var(--g-X);}
+:root{--g-M:#1F63D6; --g-F:#D02A7B; --g-X:#7A3FD1; --g-N:#6B7C80;}
+.ph-legend{display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--text-dim);}
+.ph-legend span::before{content:''; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; background:var(--c);}
+.ph-zone{margin-bottom:28px;}
+.ph-zone-h{display:flex; align-items:baseline; gap:10px; margin:0 2px 12px; border-bottom:2px solid var(--text); padding-bottom:6px;}
+.ph-zone-h h2{font-family:var(--font-display); font-size:22px; margin:0; text-transform:uppercase; letter-spacing:.6px;}
+.ph-zone-h small{font-family:var(--font-mono); font-size:11px; color:var(--text-faint);}
+.ph-clubs{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px;}
+.ph-club{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-card); overflow:hidden;}
+.ph-club-h{padding:12px 14px 10px; border-bottom:1px solid var(--line);}
+.ph-club-h h3{font-family:var(--font-display); font-size:17px; margin:0; font-weight:600;}
+.ph-club-h h3 a{color:inherit; text-decoration:none;}
+.ph-club-h .dir{font-size:12px; color:var(--text-dim); margin-top:2px;}
+.ph-org{display:inline-block; margin-top:6px; font-size:11.5px; font-weight:600; color:var(--accent-2); background:rgba(18,122,148,.08); padding:3px 8px; border-radius:6px; text-decoration:none;}
+.ph-t{display:flex; border-bottom:1px solid var(--line);}
+.ph-t:last-child{border-bottom:none;}
+.ph-t-bar{width:5px; flex-shrink:0; background:var(--gc);}
+.ph-t-body{padding:11px 14px; flex:1; min-width:0;}
+.ph-t-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.ph-g{font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:#fff; background:var(--gc); padding:3px 8px; border-radius:5px;}
+.ph-cat{font-family:var(--font-display); font-size:20px; font-weight:700; color:var(--gc); line-height:1;}
+.ph-tipo{font-size:11.5px; color:var(--text-faint);}
+.ph-when{margin-left:auto; text-align:right; font-family:var(--font-mono); font-size:12px; color:var(--text); white-space:nowrap;}
+.ph-when b{display:block; font-size:11px; color:var(--text-faint); font-weight:400; text-transform:uppercase;}
+.ph-hoy{background:var(--gold); color:#fff; padding:1px 6px; border-radius:4px; font-weight:700;}
+.ph-info{margin-top:8px; display:grid; gap:4px; font-size:13px;}
+.ph-info .row{display:flex; gap:8px;}
+.ph-info .k{font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; color:var(--text-faint); width:74px; flex-shrink:0; padding-top:2px;}
+.ph-info .v{color:var(--text);}
+.ph-info .v div + div{margin-top:2px;}
+.ph-wa{display:inline-flex; align-items:center; gap:4px; margin:6px 6px 0 0; font-size:12px; font-weight:600; color:#128C4A; background:rgba(37,211,102,.10); border:1px solid rgba(37,211,102,.3); padding:4px 9px; border-radius:999px; text-decoration:none;}
+.ph-empty{background:var(--panel); border:1px dashed var(--line-strong); border-radius:var(--radius); padding:30px; text-align:center; color:var(--text-dim);}
+.ph-foot{text-align:center; font-size:12px; color:var(--text-faint); margin-top:30px;}
+#loginScreen{position:fixed; inset:0; z-index:1000; display:none; background:rgba(11,31,23,.55); backdrop-filter:blur(3px);}
+.login-card{position:relative;}
+.login-close{position:absolute; top:10px; right:12px; background:none; border:none; font-size:22px; color:var(--text-faint); line-height:1;}
+@media (max-width:600px){
+  .ph-top{padding:10px 14px;} .ph-hero{padding:24px 16px 48px;}
+  .ph-clubs{grid-template-columns:1fr;} .ph-flabel{width:100%;}
+}
 </style>
 </head>
 <body>
 
+<div id="publicHome">
+  <header class="ph-top">
+    <div class="ph-brand">
+      <svg width="30" height="30" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="32" height="32" rx="9" fill="#5A9A1F"/><rect x="6.5" y="6.5" width="21" height="21" rx="2.5" fill="none" stroke="#F5F8F4" stroke-width="2"/><line x1="6.5" y1="17" x2="27.5" y2="17" stroke="#F5F8F4" stroke-width="2"/><line x1="17" y1="6.5" x2="17" y2="27.5" stroke="#F5F8F4" stroke-width="1.4" stroke-dasharray="2.2 2.2" opacity="0.75"/><circle cx="23.5" cy="11.2" r="2.7" fill="#FFD84D"/></svg>
+      <div class="brand-text"><span class="b-cuadro">Cuadro</span><span class="b-padel">Pádel</span></div>
+    </div>
+    <button class="ph-login" onclick="PH.openLogin()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>Ingresar</button>
+  </header>
+  <section class="ph-hero"><div class="ph-hero-in">
+    <h1>Torneos <em>por jugar</em></h1>
+    <p id="phSub">Americanos y torneos de la zona, ordenados por zona, club y categoría.</p>
+  </div></section>
+  <main class="ph-main">
+    <div class="ph-filters">
+      <div class="ph-frow"><span class="ph-flabel">Día</span><div class="ph-frow" id="phDias"></div></div>
+      <div class="ph-frow"><span class="ph-flabel">Tipo</span><div class="ph-frow" id="phGen"></div></div>
+      <div class="ph-frow"><span class="ph-flabel">Zona</span><div class="ph-frow" id="phZonas"></div></div>
+    </div>
+    <div id="phList"><div class="ph-empty">Cargando torneos…</div></div>
+    <div class="ph-foot" id="phFoot"></div>
+  </main>
+</div>
+
+
 <div id="loginScreen">
   <div class="login-card">
+    <button type="button" class="login-close" onclick="PH.closeLogin()" aria-label="Cerrar">×</button>
     <div class="login-brand">
       <svg width="42" height="42" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg">
         <rect x="1" y="1" width="32" height="32" rx="9" fill="#5A9A1F"/>
@@ -1215,6 +1301,94 @@ tr.zone-repechaje{background:rgba(18,122,148,0.06);}
 </div>
 
 <script>
+/* =========================================================
+   PORTADA PÚBLICA (torneos por jugar)
+   ========================================================= */
+const PH = (()=>{
+  const ZONAS_ORDEN = ['San Miguel','Pilar','Tortuguitas','Los Polvorines','Villa de Mayo','José C. Paz','Malvinas Argentinas','Grand Bourg','Del Viso','Escobar','Campana','San Martín','Martínez','Ciudadela','CABA'];
+  const GEN = {M:{t:'Masculino',c:'var(--g-M)'},F:{t:'Femenino',c:'var(--g-F)'},X:{t:'Mixto',c:'var(--g-X)'},N:{t:'Sin especificar',c:'var(--g-N)'}};
+  const GEN_ORD = {M:0,F:1,X:2,N:3};
+  const DIAS = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  let data = [], st = {dia:'todos', gen:'todos', zona:'todas'};
+  const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const hoyISO = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+  const dObj = f => new Date(f+'T12:00');
+  const g = t => t.genero || 'N';
+  const zIdx = z => { const i=ZONAS_ORDEN.indexOf(z); return i<0 ? (z==='Zona a confirmar'?999:500) : i; };
+
+  function chips(el, items, key){
+    document.getElementById(el).innerHTML = items.map(([v,t,cls])=>`<button class="ph-chip ${cls||''} ${st[key]===v?'on':''}" onclick="PH.set('${key}','${v}')">${esc(t)}</button>`).join('');
+  }
+  function filtros(){
+    const hoy = hoyISO();
+    const fechas = [...new Set(data.map(t=>t.fecha))].sort();
+    chips('phDias', [['todos','Todos'], ...fechas.map(f=>[f, f===hoy?'Hoy':DIAS[dObj(f).getDay()]+' '+dObj(f).getDate()])], 'dia');
+    const gens = [...new Set(data.map(g))].sort((a,b)=>GEN_ORD[a]-GEN_ORD[b]).filter(x=>x!=='N');
+    chips('phGen', [['todos','Todos'], ...gens.map(x=>[x,GEN[x].t,'g-'+x])], 'gen');
+    const zonas = [...new Set(data.map(t=>t.zona))].sort((a,b)=>zIdx(a)-zIdx(b)||a.localeCompare(b));
+    chips('phZonas', [['todas','Todas'], ...zonas.map(z=>[z,z])], 'zona');
+  }
+  function torneoHTML(t, hoy){
+    const G = GEN[g(t)], d = dObj(t.fecha);
+    const cuando = `<b>${t.fecha===hoy?'<span class="ph-hoy">HOY</span>':DIAS[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)}</b>${esc(t.hora||'')} hs`;
+    const rows = [];
+    if(t.insc) rows.push(['Inscripción', esc(t.insc)]);
+    if(t.premios && t.premios.length) rows.push(['Premios', t.premios.map(p=>`<div>${esc(p)}</div>`).join('')]);
+    const wa = (t.contacto||[]).map(([n,num])=>`<a class="ph-wa" target="_blank" rel="noopener" href="https://wa.me/549${esc(num)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>${esc(n)}</a>`).join('');
+    return `<div class="ph-t" style="--gc:${G.c}"><div class="ph-t-bar"></div><div class="ph-t-body">
+      <div class="ph-t-top"><span class="ph-g">${G.t}</span><span class="ph-cat">${esc(t.cat)}</span>${t.tipo?`<span class="ph-tipo">${esc(t.tipo)}</span>`:''}<div class="ph-when">${cuando}</div></div>
+      ${rows.length?`<div class="ph-info">${rows.map(([k,v])=>`<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}</div>`:''}
+      ${wa?`<div>${wa}</div>`:''}
+    </div></div>`;
+  }
+  function render(){
+    filtros();
+    const hoy = hoyISO();
+    const lista = data.filter(t=> (st.dia==='todos'||t.fecha===st.dia) && (st.gen==='todos'||g(t)===st.gen) && (st.zona==='todas'||t.zona===st.zona));
+    const el = document.getElementById('phList');
+    if(!lista.length){ el.innerHTML = '<div class="ph-empty">No hay torneos con esos filtros.</div>'; return; }
+    const zonas = {};
+    lista.forEach(t=>{ const key=t.club+'|'+(t.org||''); ((zonas[t.zona] ||= {})[key] ||= []).push(t); });
+    el.innerHTML = Object.keys(zonas).sort((a,b)=>zIdx(a)-zIdx(b)||a.localeCompare(b)).map(z=>{
+      const clubs = Object.values(zonas[z]).sort((a,b)=>a[0].club.localeCompare(b[0].club));
+      const n = clubs.reduce((s,c)=>s+c.length,0);
+      return `<section class="ph-zone"><div class="ph-zone-h"><h2>${esc(z)}</h2><small>${n} torneo${n>1?'s':''}</small></div><div class="ph-clubs">${
+        clubs.map(ts=>{
+          const c = ts[0];
+          ts.sort((a,b)=> GEN_ORD[g(a)]-GEN_ORD[g(b)] || (b.nivel||0)-(a.nivel||0) || (a.fecha+a.hora).localeCompare(b.fecha+b.hora));
+          const orgDistinto = c.org && c.org!==c.club;
+          const orgLink = c.orgIg ? `https://instagram.com/${esc(c.orgIg)}` : null;
+          return `<article class="ph-club"><div class="ph-club-h">
+            <h3>${c.ig?`<a href="https://instagram.com/${esc(c.ig)}" target="_blank" rel="noopener">${esc(c.club)}</a>`:esc(c.club)}</h3>
+            ${c.dir?`<div class="dir">📍 ${esc(c.dir)}${z!=='Zona a confirmar'&&z!=='CABA'?', '+esc(z):''}</div>`:''}
+            ${orgDistinto?(orgLink?`<a class="ph-org" href="${orgLink}" target="_blank" rel="noopener">Organiza: ${esc(c.org)}</a>`:`<span class="ph-org">Organiza: ${esc(c.org)}</span>`):''}
+          </div>${ts.map(t=>torneoHTML(t,hoy)).join('')}</article>`;
+        }).join('')
+      }</div></section>`;
+    }).join('');
+  }
+  async function load(){
+    try{
+      const r = await fetch('torneos.json?v='+Date.now(), {cache:'no-store'});
+      const j = await r.json();
+      const hoy = hoyISO();
+      data = (j.torneos||[]).filter(t=>t.fecha>=hoy);
+      if(j.actualizado){ const d=dObj(j.actualizado); document.getElementById('phFoot').textContent = 'Actualizado el '+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+' · Datos tomados de los flyers de cada club u organizador. Confirmá con ellos antes de inscribirte.'; }
+      if(!data.length){ document.getElementById('phList').innerHTML='<div class="ph-empty">Por ahora no hay torneos cargados. ¡Volvé pronto!</div>'; filtros(); return; }
+      render();
+    }catch(e){ document.getElementById('phList').innerHTML='<div class="ph-empty">No se pudieron cargar los torneos.</div>'; }
+  }
+  return {
+    set(k,v){ st[k]=v; render(); },
+    openLogin(){ document.getElementById('loginScreen').style.display='flex'; },
+    closeLogin(){ document.getElementById('loginScreen').style.display='none'; },
+    show(){ document.getElementById('publicHome').style.display='block'; },
+    hide(){ document.getElementById('publicHome').style.display='none'; },
+    load
+  };
+})();
+document.addEventListener('DOMContentLoaded', PH.load);
+
 /* =========================================================
    CONFIGURACIÓN DE FIREBASE (opcional)
    ---------------------------------------------------------
@@ -1784,7 +1958,8 @@ async function initApp(){
    LOGIN / SESIÓN
    ========================================================= */
 function showLoginScreen(){
-  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('loginScreen').style.display = 'none';
+  PH.show();
   document.getElementById('jugadorScreen').style.display = 'none';
   document.getElementById('app').style.display = 'none';
 }
@@ -1935,6 +2110,7 @@ function forceLogoutOtherDevice(){
 
 function showAppForCurrentUser(){
   document.getElementById('loginScreen').style.display = 'none';
+  PH.hide();
   if(currentUser.role==='jugador'){
     document.getElementById('app').style.display = 'none';
     document.getElementById('jugadorScreen').style.display = 'block';
